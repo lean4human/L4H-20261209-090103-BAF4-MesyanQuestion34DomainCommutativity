@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090103-BAF4-MesyanQuestion34DomainCommutativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the paper, a domain is a nonzero semiring without zero divisors, possibly without a multiplicative identity. For a domain $R$, let $\\mathcal M(R)$ be the quantale of all additive submonoids of $R$. For $A,B\\in\\mathcal M(R)$, the product $AB$ consists of all sums $\\sum_{i=1}^n a_i b_i$ with $n\\ge 1$, $a_i\\in A$ and $b_i\\in B$.\n\nDoes every such $R$ satisfy the following equivalence?\n$$\n(\\forall x,y\\in R,\\ xy=yx)\\ \\Longleftrightarrow\\ (\\forall A,B\\in\\mathcal M(R),\\ AB=BA)\n$$",
+          "title": "Domain commutativity in Mesyan’s Question 34",
+          "value": "This asks whether multiplication on additive submonoids detects the order of elementwise multiplication when products of nonzero elements stay nonzero."
+        },
+        "zh": {
+          "statement": "按论文约定，域是无零因子的非零半环，可以没有乘法单位元。设 $R$ 为域，令 $\\mathcal M(R)$ 为 $R$ 的所有加法子幺半群构成的量子格。对任意 $A,B\\in\\mathcal M(R)$，乘积 $AB$ 由所有形如 $\\sum_{i=1}^n a_i b_i$ 的和组成，其中 $n\\ge 1$、$a_i\\in A$ 且 $b_i\\in B$。\n\n每个这样的 $R$ 是否都满足下列等价关系？\n$$\n(\\forall x,y\\in R,\\ xy=yx)\\ \\Longleftrightarrow\\ (\\forall A,B\\in\\mathcal M(R),\\ AB=BA)\n$$",
+          "title": "Mesyan 问题 34 中无零因子半环与其加法子幺半群量子格的交换性",
+          "value": "此题考察在非零元素的乘积始终非零时，加法子幺半群的乘法能否辨识元素相乘的次序。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zachary Mesyan"
+        ],
+        "locator": "Section 9, Question 34, first question, printed and PDF page 24.",
+        "path": "README.md",
+        "prior_credit": "Mesyan proves the forward implication in Proposition 5 and proves the equivalence under the additional hypotheses of Proposition 22(3). His Example 6 gives a noncommutative algebra with a commutative additive-submonoid quantale in odd positive characteristic. The example has zero divisors, and the domain question is posed in Section 9.",
+        "revision": "dfad5695045f6e865ada5e4211419050ce9e3b02",
+        "sha256": "154e89bfe9ed660bad700e0ed3eccd49557b3fe1fadefa651c0f360205a0e095"
+      },
+      "state": "preparing",
+      "target_digest": "0b90b6d8e19cc7f5c5af623df6f0a9062482bf8a4cd72b348c84a94e3651d5eb"
+    }
+  }
 }
