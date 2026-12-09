@@ -24,6 +24,30 @@
           "value": "此题考察在非零元素的乘积始终非零时，加法子幺半群的乘法能否辨识元素相乘的次序。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain condition excludes the zero semiring. Pairs containing zero remain within the commutativity test. A one-term product of zeros represents the zero of every submonoid product.",
+        "correspondence": {
+          "conclusion": "For each such R, multiplication in R is commutative if and only if multiplication in its additive-submonoid quantale is commutative.",
+          "correspondence": "The domain hypotheses are supplied by typeclasses. The two commutativity predicates are pairwise equalities and the positive finite-sum product agrees with the scoped AddSubmonoid multiplication.",
+          "definitions": "Section 2.2 and Remark 14 specify the semiring and domain. Definition 4 specifies the ordered product of all additive submonoids.",
+          "hypotheses": "The semiring is nonzero and the product of any two nonzero elements stays nonzero. A multiplicative identity may be absent.",
+          "reviewer": "site-review-e0FIW4uUDayOMQ6nIM2z7pbd0SD8y0c_cAhJ1pypblo",
+          "scope": "The first question of Question 34 asks about the domain equivalence. The second question asks for a classification of semirings and rings with commutative submonoid quantale.",
+          "source_statement": "Zachary Mesyan, Quantales Arising From Rings, arXiv:2611.31109v1, Section 9, Question 34, first question, printed and PDF page 24."
+        },
+        "dependencies": "The target imports Mathlib.Algebra.Ring.Submonoid.Pointwise and opens Pointwise. It is independent of the separate TrureTuring disproof adapter.",
+        "domains": "The target uses R in Type with the three stated instances. The element quantifiers range over R, and the submonoid quantifiers range over AddSubmonoid R.",
+        "evidence": {
+          "audit_sha256": "67b2cbf1f2650b14fdb4e27b6021b1236267b4fb3e576d905a10a775e4265595",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc222fed888e8910cdb9754bc2dad7803758dee2fa06d662ea52f3c2684905b1"
+        },
+        "nonvacuity": "The natural numbers provide an instance. TrureTuring's finite domain provides an instance with commuting submonoids and noncommuting elements.",
+        "preparer": "site-publication-dfad5695045f6e865ada5e4211419050ce9e3b02",
+        "reviewer": "site-review-e0FIW4uUDayOMQ6nIM2z7pbd0SD8y0c_cAhJ1pypblo",
+        "source_sha256": "154e89bfe9ed660bad700e0ed3eccd49557b3fe1fadefa651c0f360205a0e095",
+        "target_digest": "0b90b6d8e19cc7f5c5af623df6f0a9062482bf8a4cd72b348c84a94e3651d5eb"
+      },
       "source": {
         "authors": [
           "Zachary Mesyan"
@@ -34,7 +58,7 @@
         "revision": "dfad5695045f6e865ada5e4211419050ce9e3b02",
         "sha256": "154e89bfe9ed660bad700e0ed3eccd49557b3fe1fadefa651c0f360205a0e095"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b90b6d8e19cc7f5c5af623df6f0a9062482bf8a4cd72b348c84a94e3651d5eb"
     }
   }

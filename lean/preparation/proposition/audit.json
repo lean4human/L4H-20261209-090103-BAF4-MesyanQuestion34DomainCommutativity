@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-element semiring is excluded by Nontrivial. Zero is still an element of every admissible R and participates in the elementwise quantifier.",
+      "clause": "domain",
+      "conclusion": "Each admissible R is subject to the same equivalence of element multiplication and additive-submonoid multiplication.",
+      "definitions": "NonUnitalSemiring supplies a commutative additive monoid, associative multiplication, both distributive laws and an absorbing zero. It admits semirings that happen to have a multiplicative identity.",
+      "dependencies": "The target uses the Mathlib semiring hierarchy and the two displayed typeclasses. The imported Pointwise module brings these into scope.",
+      "hypotheses": "Nontrivial guarantees an element distinct from the semiring zero. NoZeroDivisors says that a product equal to zero forces one factor to be zero, which is equivalent to the printed nonzero-product condition.",
+      "nonvacuity": "The natural-number semiring is an admissible instance. A finite admissible instance without a multiplicative identity is furnished by the later construction with a fresh absorbing zero.",
+      "quantifiers": "The outer universal binder ranges over carriers R equipped with the displayed structures. The zero divisor condition applies to each pair of elements of that R.",
+      "scope_and_credit": "Mesyan gives the semiring convention in Section 2.2 on page 4 and the domain condition in Remark 14 on page 10. These determine the domain of the first question on page 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-term sum gives each generator, concatenating positive-length sums proves closure, and multiplying the zero submonoid on either side yields the zero submonoid.",
+      "clause": "submonoid-product",
+      "conclusion": "The equality of the two generated submonoids tests commutativity of quantale multiplication. Section 2.2 defines commutative quantales by this operation.",
+      "definitions": "The scoped product is the least additive submonoid containing all ordered pairwise products, by mul_mem_mul and mul_le. The positive finite sums form exactly that submonoid.",
+      "dependencies": "Mathlib.Algebra.Ring.Submonoid.Pointwise provides the scoped Mul instance for AddSubmonoid and the two lemmas characterizing its least-submonoid property.",
+      "hypotheses": "Each additive submonoid contains zero and is closed under addition. A product of a zero from each factor represents zero as an allowed one-term sum.",
+      "nonvacuity": "The zero submonoid, the full additive submonoid and every cyclic additive submonoid are available for each admissible R.",
+      "quantifiers": "A and B range over every ordered pair of additive submonoids in the same R. Within the product, each summand takes its first factor from A and its second factor from B.",
+      "scope_and_credit": "Definition 4 on page 5 supplies the ordered positive finite sums. Proposition 5 proves that the multiplication with the lattice structure yields an algebraic quantale.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal arguments give a reflexive equation, and an argument equal to zero gives equality by the two absorbing-zero laws.",
+      "clause": "element-commutativity",
+      "conclusion": "The left predicate expresses exactly that R is multiplicatively commutative. If it holds, every ordered generator of A * B equals the reversed generator of B * A.",
+      "definitions": "The two products x * y and y * x use the associative semiring multiplication on elements of R.",
+      "dependencies": "This predicate uses semiring multiplication and element equality directly. The passage to submonoid products uses the least-submonoid property from the Pointwise import.",
+      "hypotheses": "The element equation is evaluated in the same domain as the submonoid equation, using the zero, multiplication and structure supplied by its semiring instance.",
+      "nonvacuity": "A universal equality of elements can fail for distinct nonzero arguments. The pinned counterexample gives two such arguments with distinct products in the two orders.",
+      "quantifiers": "The left predicate quantifies over every ordered pair x and y in the selected R, including equal elements and pairs containing zero.",
+      "scope_and_credit": "The left predicate formalizes the phrase “R being commutative” in Mesyan's first question. The forward implication is already in Proposition 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean carrier is in Type, the bottom universe. The finite counterexample lives in that universe and also decides the unrestricted mathematical yes-or-no question.",
+      "clause": "universal-equivalence",
+      "conclusion": "The frozen proposition asserts the universal equivalence. One admissible R with commuting submonoids and a noncommuting element pair suffices to negate it.",
+      "definitions": "Lean's biconditional represents the two implications between element commutativity and commutativity of the additive-submonoid product.",
+      "dependencies": "The submitted target uses the Mathlib pointwise product. The later TrureTuring declaration supplies a negation in a separate proof artifact.",
+      "hypotheses": "The outer semiring, nontriviality and zero divisor hypotheses are the full list. Restrictions such as the additive conditions in Proposition 22(3) are absent from the binder.",
+      "nonvacuity": "Ordinary commutative domains satisfy both commutativity predicates. The 28-element counterexample has all submonoid products commuting and a pair of elements with unequal reversed products.",
+      "quantifiers": "For each domain R, the connective joins two complete universal predicates. The submonoids and elements on the two sides all belong to the same R.",
+      "scope_and_credit": "Mesyan asks the equivalence first in Question 34 and gives a conditional converse in Proposition 22(3). TrureTuring supplies the domain refutation. The second question asks for a classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc222fed888e8910cdb9754bc2dad7803758dee2fa06d662ea52f3c2684905b1",
+  "repository": "lean4human/L4H-20261209-090103-BAF4-MesyanQuestion34DomainCommutativity",
+  "reviewer_operation": "site-review-e0FIW4uUDayOMQ6nIM2z7pbd0SD8y0c_cAhJ1pypblo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, Chinese publication statement and Lean target agree with the complete first question in Section 9. They keep the nonzero semiring domain without imposing a unit, use the quantale of every additive submonoid with Definition 4's ordered product, quantify over every pair on each side of the biconditional, and quantify over domains outside the biconditional. The in-scope finite counterexample decides the unrestricted question. Mesyan's original discussion gives the forward implication and a conditional converse. The classification in the second question is independently located in the same paragraph.",
+  "source_digest": "154e89bfe9ed660bad700e0ed3eccd49557b3fe1fadefa651c0f360205a0e095",
+  "target_id": "proposition"
+}
